@@ -219,6 +219,36 @@ T-spread  Δ;γ₁ ⊢ a : Σ^q A₁. A₂
 T-weak only adds the innermost variable; weakening at any position is a
 lemma (the artifact's Lemma 7.3).
 
+## Stage 1's theorems
+
+`Gradc/Meta/` proves the artifact's Lemmas 7.1–7.5 for any conversion
+relation with `ConvLaws`; each law is used somewhere, and no proof uses
+`Classical.choice`.
+
+- **Weakening and substitution** (`Meta/Subst.lean`) come from one
+  induction. `SubR Γ Γ' σ g` says that `σ` takes terms over `Γ` to terms
+  over `Γ'` and `g` takes their grade vectors along; it is built from `wk`
+  (a new innermost variable of grade 0), `here` (the innermost variable
+  replaced by `a : A` with `Δ ; δ ⊢ a : A`, so that a grade vector `γ`
+  becomes `tail γ + γ₀·δ`) and `there` (under a binder). `Typing.substR`
+  takes a derivation of `Γ ; γ ⊢ a : A` to one of `Γ' ; g γ ⊢ a[σ] : A[σ]`;
+  `g` is additive, homogeneous and monotone, which is all the rules ask of
+  it. The usual forms are its corollaries: `Typing.inst`
+  (`Δ ; γ + q·δ ⊢ b[a] : B[a]`) and `Typing.weaken_under`.
+- **Inversion** (`Meta/Inversion.lean`): for each type former, the
+  premises; for each value, its parts and its type up to conversion, with
+  the grades bounded (`q·γ' ≤ γ` for a box, `q·γa + γb ≤ γ` for a pair).
+  T-weak's case needs the form back out of a renaming (`Tm.rename_eq_*`).
+- **Regularity** (`Typing.regularity`): `Δ ; γ ⊢ a : A` gives
+  `Δ ; γ' ⊢ A : ★` for some `γ'`.
+- **Preservation** (`Typing.preservation`): a step keeps the type at the
+  same grade vector. A step of an eliminator's scrutinee changes its result
+  type `B[a]` by conversion, which `subst_arg` gives.
+- **Progress** (`Typing.progress`): a closed typed term is a value or steps.
+  Canonical forms come from inversion and `consistent`.
+
+T-case's `1 ≤ q` is used by none of them.
+
 ## The reference checker
 
 `ref/` is an executable version of the rules in Haskell, polymorphic in the
@@ -254,6 +284,10 @@ fails the suite.
 
 - Whether to keep the box. The paper encodes `□_q A` as `Σ^q A. Unit`; the
   artifact has it primitive. It is kept for now to match the artifact.
+- Whether to formalise the artifact's heap semantics, which shows that the
+  grades describe run-time use. Preservation here shows only that a step
+  does not raise them. T-case's `1 ≤ q`, which stage 1's proofs do not use,
+  would be tested there.
 - How to state the conversion laws so that stage 2 can discharge them with
   β-conversion as it is, without changing stage 1's statements.
 - In `{0, 1, ω}`, T-spread's `Π^1` means the body uses the second component

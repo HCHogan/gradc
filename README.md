@@ -5,9 +5,10 @@ with both linear and dependent types: GraD's graded dependent types, System
 DC's explicit coercions and GHC's multiplicities. The plan, the rules and the
 choices behind them are in [docs/design.md](docs/design.md).
 
-Status: stage 1 (GraD). Grades, syntax, binders, reduction and the typing
-rules are in Lean, and an executable reference in `ref/` tests the rules with
-QuickCheck; the proofs are next.
+Status: stage 1 (GraD) is proved. Weakening, substitution, regularity,
+preservation and progress hold for any conversion relation with the laws the
+GraD artifact assumes; an executable reference in `ref/` tests the rules with
+QuickCheck. Next is stage 2, which proves those laws for β-conversion.
 
 ## Building
 
@@ -39,4 +40,9 @@ nix develop -c bash -c 'cd ref && cabal test'
 - `Gradc/Conv.lean`: the laws stage 1 assumes of conversion
 - `Gradc/Typing.lean`: the typing rules
 - `Gradc/Examples.lean`: example derivations
+- `Gradc/Meta/Basic.lean`: grade-vector and substitution lemmas for the proofs
+- `Gradc/Meta/Subst.lean`: weakening and substitution
+- `Gradc/Meta/Inversion.lean`: inversion of typing
+- `Gradc/Meta/Preservation.lean`: regularity and preservation
+- `Gradc/Meta/Progress.lean`: canonical forms and progress
 - `ref/`: the Haskell reference checker and its property tests
