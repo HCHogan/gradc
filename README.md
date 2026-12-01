@@ -5,8 +5,8 @@ with both linear and dependent types: GraD's graded dependent types, System
 DC's explicit coercions and GHC's multiplicities. The plan, the rules and the
 choices behind them are in [docs/design.md](docs/design.md).
 
-Status: stage 1 (GraD). Grades, syntax and the binder infrastructure are in;
-the typing rules and their proofs are next.
+Status: stage 1 (GraD). Grades, syntax, binders, reduction and the typing
+rules are in; the proofs are next.
 
 ## Building
 
@@ -26,3 +26,8 @@ a `sorry` fails it, and no axiom declared in the library.
 - `Gradc/Grade/Lin.lean`: the linearity semiring `{0, 1, ω}`
 - `Gradc/Syntax.lean`: terms, well-scoped de Bruijn
 - `Gradc/Subst.lean`: renaming, substitution and the σ-calculus laws
+- `Gradc/Context.lean`: contexts as telescopes
+- `Gradc/Step.lean`: reduction and values
+- `Gradc/Conv.lean`: the laws stage 1 assumes of conversion
+- `Gradc/Typing.lean`: the typing rules
+- `Gradc/Examples.lean`: example derivations

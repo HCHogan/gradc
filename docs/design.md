@@ -120,6 +120,13 @@ with the laws the artifact assumes in `beta.v`:
 
 Stage 2 instantiates it with β-conversion.
 
+`Consistent` (`Gradc/Conv.lean`) is the artifact's relation with a case for
+pairs added. The artifact's `consistent` has none, yet its `value` counts a
+pair as a value, so its axioms `B_Refl` and `Beta_consistent`, applied to a
+closed pair, give `consistent (a, b) (a, b)`, which has no proof: as written,
+the axioms derive `False`. The intended relation, β-conversion, does satisfy
+the corrected law.
+
 ## Typing
 
 `Δ ; γ ⊢ a : A`. Premises that type a type are irrelevant: their grade
