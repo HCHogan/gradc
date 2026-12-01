@@ -1,0 +1,25 @@
+cabal-version: 3.0
+name:          gradc-ref
+version:       0.1.0
+synopsis:      An executable reference for gradc's rules, with property tests
+license:       MIT
+build-type:    Simple
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall
+  build-depends:    base
+
+library
+  import:          shared
+  hs-source-dirs:  src
+  exposed-modules: Gradc.Syntax
+                   Gradc.Eval
+                   Gradc.Check
+
+test-suite props
+  import:         shared
+  type:           exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is:        Main.hs
+  build-depends:  gradc-ref, QuickCheck

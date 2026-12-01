@@ -13,3 +13,11 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: No sorry, no axioms beyond Lean's own
         run: scripts/check-axioms
+
+  ref:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - name: Reference checker and property tests
+        run: nix build .#checks.x86_64-linux.ref -L
