@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Fails if the library has a `sorry` (a warning, made an error by --wfail)
+# or declares an axiom of its own.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+lake build --wfail
+if grep -rnE '^[[:space:]]*(private |protected )?axiom[[:space:]]' Gradc Gradc.lean; then
+  echo "error: the library declares an axiom" >&2
+  exit 1
+fi

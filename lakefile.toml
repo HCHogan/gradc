@@ -1,0 +1,10 @@
+name = "gradc"
+version = "0.1.0"
+defaultTargets = ["Gradc"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Gradc"
