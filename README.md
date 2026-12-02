@@ -5,10 +5,11 @@ with both linear and dependent types: GraD's graded dependent types, System
 DC's explicit coercions and GHC's multiplicities. The plan, the rules and the
 choices behind them are in [docs/design.md](docs/design.md).
 
-Status: stage 1 (GraD) is proved. Weakening, substitution, regularity,
-preservation and progress hold for any conversion relation with the laws the
-GraD artifact assumes; an executable reference in `ref/` tests the rules with
-QuickCheck. Next is stage 2, which proves those laws for β-conversion.
+Status: stages 1 (GraD) and 2 (conversion) are proved. Weakening,
+substitution, regularity, preservation and progress hold for any conversion
+relation with the laws the GraD artifact assumes, and β-conversion has those
+laws, by Church–Rosser; an executable reference in `ref/` tests the rules
+with QuickCheck. Next is stage 3, explicit coercions.
 
 ## Building
 
@@ -38,6 +39,7 @@ nix develop -c bash -c 'cd ref && cabal test'
 - `Gradc/Context.lean`: contexts as telescopes
 - `Gradc/Step.lean`: reduction and values
 - `Gradc/Conv.lean`: the laws stage 1 assumes of conversion
+- `Gradc/Beta.lean`: β-conversion
 - `Gradc/Typing.lean`: the typing rules
 - `Gradc/Examples.lean`: example derivations
 - `Gradc/Meta/Basic.lean`: grade-vector and substitution lemmas for the proofs
@@ -45,4 +47,6 @@ nix develop -c bash -c 'cd ref && cabal test'
 - `Gradc/Meta/Inversion.lean`: inversion of typing
 - `Gradc/Meta/Preservation.lean`: regularity and preservation
 - `Gradc/Meta/Progress.lean`: canonical forms and progress
+- `Gradc/Meta/Par.lean`: parallel reduction and its confluence
+- `Gradc/Meta/Beta.lean`: β-conversion has the laws stage 1 assumes
 - `ref/`: the Haskell reference checker and its property tests

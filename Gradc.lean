@@ -6,6 +6,7 @@ import Gradc.Subst
 import Gradc.Context
 import Gradc.Step
 import Gradc.Conv
+import Gradc.Beta
 import Gradc.Typing
 import Gradc.Examples
 import Gradc.Meta.Basic
@@ -13,3 +14,5 @@ import Gradc.Meta.Subst
 import Gradc.Meta.Inversion
 import Gradc.Meta.Preservation
 import Gradc.Meta.Progress
+import Gradc.Meta.Par
+import Gradc.Meta.Beta

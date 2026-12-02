@@ -118,7 +118,7 @@ with the laws the artifact assumes in `beta.v`:
   `A ≡ A'` and `B ≡ B'`; the same for `Σ`, `□` and `⊕`;
 - consistent: two convertible values have the same head form.
 
-Stage 2 instantiates it with β-conversion.
+Stage 2 instantiates it with β-conversion (`Beta`, below).
 
 `Consistent` (`Gradc/Conv.lean`) is the artifact's relation with a case for
 pairs added. The artifact's `consistent` has none, yet its `value` counts a
@@ -249,6 +249,29 @@ relation with `ConvLaws`; each law is used somewhere, and no proof uses
 
 T-case's `1 ≤ q` is used by none of them.
 
+## Stage 2: β-conversion
+
+`Beta` (`Gradc/Beta.lean`) is the least equivalence that contains the six β
+rules of `~>` and is closed under every term former. It is untyped, and it
+reduces under binders, in arguments and in motives. `Beta.convLaws`
+(`Gradc/Meta/Beta.lean`) proves the laws of `ConvLaws` for it, as stage 1
+stated them, so stage 1's theorems hold of the system whose T-conv is
+β-conversion with no hypothesis left (`Typing.beta_preservation`,
+`Typing.beta_progress`).
+
+- **Closure under substitution**, in the term and in the substitution, is by
+  induction over the definition.
+- **Church–Rosser** (`Beta.join`): convertible terms have a common reduct.
+  `Gradc/Meta/Par.lean` defines parallel reduction `Par`, which contracts
+  any number of a term's redexes at once, and the complete development
+  `Tm.dev`, which contracts all of them. Every parallel reduct of `a`
+  reduces to `dev a` in one more step (Takahashi's triangle); that gives
+  `Par` the diamond property and makes its closure `Pars` confluent.
+- **Injectivity and consistency**: a `Pars`-reduct of a type former or of a
+  value has the same head and the same grade, so two convertible ones agree.
+
+None of this uses the grades: `Q` is any type.
+
 ## The reference checker
 
 `ref/` is an executable version of the rules in Haskell, polymorphic in the
@@ -288,8 +311,6 @@ fails the suite.
   grades describe run-time use. Preservation here shows only that a step
   does not raise them. T-case's `1 ≤ q`, which stage 1's proofs do not use,
   would be tested there.
-- How to state the conversion laws so that stage 2 can discharge them with
-  β-conversion as it is, without changing stage 1's statements.
 - In `{0, 1, ω}`, T-spread's `Π^1` means the body uses the second component
   exactly once: `0 ≰ 1` rules out dropping it and `ω ≰ 1` using it twice. A
   second component used freely has to be boxed. Whether that is what GHC's

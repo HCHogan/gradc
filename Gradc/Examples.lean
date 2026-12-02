@@ -1,11 +1,12 @@
 import Gradc.Typing
+import Gradc.Beta
 import Gradc.Grade.Lin
 
 /-!
 # Example derivations
 
-Smoke tests that the rules can be used as intended, with syntactic equality
-for conversion.
+Smoke tests that the rules can be used as intended: one with syntactic
+equality for conversion, one that uses T-conv with β-conversion.
 -/
 
 namespace Gradc
@@ -30,5 +31,14 @@ example :
     ext i; match i with | ⟨0, _⟩ => rfl
   rw [h0] at h
   exact .lam h .type
+
+/-- T-conv with β-conversion: `unit : (λ^1 X:★. X) Unit`. -/
+example :
+    Typing (@Beta Lin) .nil .nil unit (app (lam .one type (var 0)) unitTy) := by
+  -- X:★ ⊢ X : ★
+  have hX : Typing (@Beta Lin) (.snoc .nil type)
+      (.cons 1 ((0 : Lin) * (GVec.nil : GVec Lin 0))) (var 0) type :=
+    .var .type
+  exact .conv .unit (.app (.lam hX .type) .unitTy) (.symm .beta)
 
 end Gradc
